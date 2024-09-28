@@ -34,6 +34,17 @@ function getMarkdown() {
 }
 ```
 
+In addition, starting from version `1.1.0`, we have exposed a `TurndownService` on the window object so that you can easily convert HTML to markdown. You can get it through `window.__summarizer_turndown` in the function. For the specific configuration of **TurndownService**, please see [turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#usage).
+
+```js
+function getMarkdown() {
+const TurndownService = window.__summarizer_turndown
+const service = new TurndownService()
+
+return service.turndown("<h1>Hello world!</h1>")
+}
+```
+
 You can also share your custom rules [here](https://github.com/WJ-Yuan/summarizer/issues). Of course, you can also refer to other people's rules.
 
 <h2 id="zh-cn">高级设置</h2>
@@ -67,6 +78,17 @@ function getMarkdown() {
     .join("\n")
 
   return `# Hacker News\n` + result
+}
+```
+
+另外，`1.1.0` 版本开始，我们在 window 对象上暴露了一个 `TurndownService` 以便您轻松将 html 转为 markdown，您可以在函数中通过 `window.__summarizer_turndown` 获取它，关于 **TurndownService** 的具体配置请见 [turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#usage)。
+
+```js
+function getMarkdown() {
+  const TurndownService = window.__summarizer_turndown
+  const service = new TurndownService()
+
+  return service.turndown("<h1>Hello world!</h1>")
 }
 ```
 
